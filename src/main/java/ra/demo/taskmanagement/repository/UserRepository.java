@@ -18,4 +18,11 @@ public class UserRepository {
     public List<User> findAll() {
         return users;
     }
+
+    public User findById(int id) {
+        return users.stream()
+                .filter(user -> user.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
 }
